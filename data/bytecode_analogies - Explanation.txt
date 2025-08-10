@@ -1,0 +1,51 @@
+IINC i NEW REF
+>>IINC always associated with type "i". New is used to instantiate new objects (type is REF)
+
+THROW REF RETURN VALUE
+>>We THROW a REF ie the arguement arg0 is a REF. We RETURN a VALUE (or null). Note that Return values can be any of the 5 types though. However the arguement is VALUE
+
+THROW REF GOTO LINE_INDEX
+>>We THROW a REF ie the arguement arg0 is a REF. In case of GOTO, the arguement is LINE_INDEX
+
+GOTO LINE_INDEX RETURN VALUE
+>>Opposite of the above
+
+LOAD LOCAL_VAR GOTO LINE_INDEX
+>>We LOAD a LOCAL_VAR (which is the arguement). Likewise in case of GOTO, the arguement is LINE_INDEX
+
+LOAD i IINC i
+LOAD a IINC i
+>>IINC is always associated with type "i". However LOAD can be "i" or "a" or any of the other 4-5 types. (Note this does not always work. For e.g. LOAD f IINC does return an f which ideally is not true)
+
+eq ne null nonnull
+
+LOAD LOCAL_VAR STORE LOCAL_VAR
+>>We LOAD a LOCAL_VAR (which is the arguement). Likewise in case of STORE, the arguement is also a LOCAL_VAR
+
+LOAD LOCAL_VAR INVOKE METHOD
+LOAD LOCAL_VAR INVOKE INTERFACE_METHOD
+LOAD LOCAL_VAR INVOKE SPECIAL_METHOD
+LOAD LOCAL_VAR INVOKE STATIC_METHOD
+
+STORE LOCAL_VAR INVOKE METHOD
+STORE LOCAL_VAR INVOKE INTERFACE_METHOD
+STORE LOCAL_VAR INVOKE SPECIAL_METHOD
+STORE LOCAL_VAR INVOKE STATIC_METHOD
+
+INVOKE METHOD STORE LOCAL_VAR
+
+GOTO LINE_INDEX LOAD CPOOL_INDEX
+GOTO LINE_INDEX LOAD CPOOL_INDEX_WIDE
+>>In case of loading of object references, the arg for LOAD is not LOCAL_VAR but CPOOL_INDEX/CPOOL_INDEX_WIDE (Check whether LOCAL_VAR comes and which position in distance)
+
+COMPARE LINE_INDEX LOAD CPOOL_INDEX (Check whether LOCAL_VAR comes and which position in distance)
+COMPARE LINE_INDEX LOAD CPOOL_INDEX_WIDE
+
+LOAD STORE GET PUT
+>>Load, Get: always put data onto the operand stack; Store, Put: Always read and remove the data from the operand stack
+
+LOAD STORE DUP POP 
+>>Load puts the data onto the operand stack and store removes it from the operand stack. SImilarly DUP put onto the operand stack and POP removes it from the stack
+
+GET PUT DUP POP 
+>>GET puts the data on the operand stack and PUT pushes it out. Similarly DUP puts data onto the operand stack and POP removes it 
